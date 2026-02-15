@@ -1,0 +1,211 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PantryPilot helps you turn everyday ingredients into practical, tasty recipes.">
+  <title>PantryPilot | Recipe Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        PantryPilot
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#builder">Builder</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#favorites">Favorites</a>
+      </nav>
+      <a class="btn btn-ghost" href="#builder">Start Cooking</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal-in">
+          <p class="eyebrow">Modern Recipe Website</p>
+          <h1>Turn your pantry into a weekly meal plan.</h1>
+          <p class="hero-subtext">
+            Add ingredients, set your preferences, and generate practical recipes that match your schedule and diet.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#builder">Build Recipes</a>
+            <a class="btn btn-secondary" href="#favorites">See Favorites</a>
+          </div>
+          <ul class="hero-metrics" aria-label="Highlights">
+            <li><strong>14+</strong> curated recipes</li>
+            <li><strong>100%</strong> responsive design</li>
+            <li><strong>Local</strong> favorites storage</li>
+          </ul>
+        </div>
+        <aside class="hero-panel reveal-in" aria-label="How it works">
+          <h2>How PantryPilot works</h2>
+          <ol>
+            <li>Add ingredients from your kitchen.</li>
+            <li>Set cuisine, meal type, and dietary goals.</li>
+            <li>Generate and save your best matches.</li>
+          </ol>
+          <p class="panel-note">No backend required. Runs directly in your browser.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="builder" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Recipe Builder</h2>
+          <p>Tell PantryPilot what you have, then get ranked recipes in seconds.</p>
+        </div>
+
+        <div class="builder-layout">
+          <section class="panel" aria-labelledby="builder-form-title">
+            <h3 id="builder-form-title">Your Inputs</h3>
+            <form id="recipe-form" novalidate>
+              <label class="field-label" for="ingredient-input">Ingredients</label>
+              <div class="ingredient-input-row">
+                <input id="ingredient-input" type="text" placeholder="Example: chicken, rice, spinach" autocomplete="off">
+                <button id="add-ingredient-btn" class="btn btn-secondary" type="button">Add</button>
+              </div>
+              <p class="field-hint">Add one ingredient at a time. Minimum: 1 ingredient.</p>
+
+              <div id="ingredient-tags" class="tag-list" aria-live="polite"></div>
+
+              <div class="suggestion-list" aria-label="Quick ingredient suggestions">
+                <button type="button" class="suggestion-chip" data-ingredient="Chicken">Chicken</button>
+                <button type="button" class="suggestion-chip" data-ingredient="Tomato">Tomato</button>
+                <button type="button" class="suggestion-chip" data-ingredient="Rice">Rice</button>
+                <button type="button" class="suggestion-chip" data-ingredient="Eggs">Eggs</button>
+                <button type="button" class="suggestion-chip" data-ingredient="Spinach">Spinach</button>
+                <button type="button" class="suggestion-chip" data-ingredient="Chickpeas">Chickpeas</button>
+              </div>
+
+              <div class="field-grid">
+                <div>
+                  <label class="field-label" for="cuisine-select">Cuisine</label>
+                  <select id="cuisine-select">
+                    <option>Any</option>
+                    <option>Italian</option>
+                    <option>Mexican</option>
+                    <option>Indian</option>
+                    <option>Mediterranean</option>
+                    <option>Asian</option>
+                    <option>American</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="meal-select">Meal Type</label>
+                  <select id="meal-select">
+                    <option>Any</option>
+                    <option>Breakfast</option>
+                    <option>Lunch</option>
+                    <option>Dinner</option>
+                    <option>Snack</option>
+                    <option>Dessert</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="time-range">Max Cooking Time: <span id="time-value">35 min</span></label>
+                <input id="time-range" type="range" min="15" max="90" step="5" value="35">
+              </div>
+
+              <fieldset class="dietary-fieldset">
+                <legend class="field-label">Dietary Needs</legend>
+                <label><input type="checkbox" name="dietary" value="vegetarian"> Vegetarian</label>
+                <label><input type="checkbox" name="dietary" value="vegan"> Vegan</label>
+                <label><input type="checkbox" name="dietary" value="gluten-free"> Gluten-Free</label>
+                <label><input type="checkbox" name="dietary" value="dairy-free"> Dairy-Free</label>
+                <label><input type="checkbox" name="dietary" value="high-protein"> High-Protein</label>
+              </fieldset>
+
+              <div class="action-row">
+                <button class="btn btn-primary" type="submit">Generate Recipes</button>
+                <button id="surprise-btn" class="btn btn-ghost" type="button">Surprise Me</button>
+              </div>
+
+              <p id="form-message" class="form-message" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section id="recipes" class="panel" aria-labelledby="results-title">
+            <div class="results-head">
+              <h3 id="results-title">Generated Recipes</h3>
+              <p>Ranked by ingredient match and your preferences.</p>
+            </div>
+
+            <div id="status-empty" class="status-card">
+              <h4>Ready when you are</h4>
+              <p>Add your ingredients and click Generate Recipes to see tailored ideas.</p>
+            </div>
+
+            <div id="status-loading" class="status-card hidden">
+              <div class="spinner" aria-hidden="true"></div>
+              <h4>Building your recipe list...</h4>
+              <p>Scoring pantry matches and meal preferences.</p>
+            </div>
+
+            <div id="status-error" class="status-card status-error hidden">
+              <h4>No matching recipes found</h4>
+              <p id="error-text">Try adding more ingredients or widening your filters.</p>
+            </div>
+
+            <div id="results-grid" class="recipe-grid hidden" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container feature-grid">
+        <article class="feature-card">
+          <h3>Responsive by default</h3>
+          <p>Layouts adapt across phone, tablet, and desktop with readable spacing and balanced typography.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Actionable recipe cards</h3>
+          <p>Each card includes time, difficulty, ingredients, steps, and one-click copy for quick sharing.</p>
+        </article>
+        <article class="feature-card">
+          <h3>Persistent favorites</h3>
+          <p>Save your best recipes in localStorage and revisit them anytime, even after refresh.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="favorites" class="section">
+      <div class="container panel">
+        <div class="section-heading split-heading">
+          <div>
+            <h2>Favorites</h2>
+            <p>Recipes you starred for later.</p>
+          </div>
+          <button id="clear-favorites-btn" class="btn btn-ghost" type="button">Clear Favorites</button>
+        </div>
+
+        <p id="favorites-empty" class="status-inline">No favorites saved yet.</p>
+        <div id="favorites-grid" class="favorite-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <p>PantryPilot - Recipe Generator Website</p>
+      <p id="year-label"></p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
